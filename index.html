@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUVRA – L'assistant IA des pros du BTP</title>
+<meta name="claude:search" content="Site vitrine en français pour OUVRA, un assistant IA destiné aux artisans et entreprises du bâtiment. Présente trois fonctions (planning, rendez-vous, devis), les étapes de mise en place et un appel à demander une démo. Style chantier, fond clair et accents orange. Landing page, page d'accueil.">
+
+<meta name="description" content="OUVRA, l'assistant IA qui gère vos plannings, rendez-vous et devis. Pensé pour les artisans et entreprises du BTP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14161a;--paper:#f6f3ee;--orange:#f26a1b;--steel:#2b3340;--muted:#6b6f76;--line:#e2ddd4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(246,243,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:Archivo,sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:28px;font-weight:500;font-size:15px}
+.links a:hover{color:var(--orange)}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:600;padding:14px 26px;border-radius:6px;transition:transform .15s,background .15s}
+.btn:hover{background:#d95a10;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.hero{padding:96px 0 80px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:40px;width:520px;height:520px;background:repeating-linear-gradient(45deg,var(--orange) 0 18px,transparent 18px 36px);opacity:.09;border-radius:50%}
+.tag{display:inline-block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--orange);margin-bottom:18px}
+h1{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(40px,6vw,72px);line-height:1.02;max-width:820px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--orange)}
+.lead{font-size:20px;color:var(--steel);max-width:600px;margin:24px 0 36px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+section{padding:88px 0}
+h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1.1;margin-bottom:14px}
+.sub{color:var(--muted);font-size:18px;max-width:620px;margin-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:32px;position:relative}
+.card .n{font-family:Archivo,sans-serif;font-weight:900;font-size:15px;color:var(--orange);margin-bottom:18px}
+.card h3{font-family:Archivo,sans-serif;font-size:22px;margin-bottom:10px}
+.card p{color:var(--steel)}
+.dark{background:var(--ink);color:#fff}
+.dark .sub{color:#a8adb5}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--orange)}
+.step{padding:28px 28px 0 0}
+.step b{display:block;font-family:Archivo,sans-serif;font-size:48px;color:var(--orange);line-height:1}
+.step h3{font-family:Archivo,sans-serif;font-size:20px;margin:14px 0 8px}
+.step p{color:#c4c8ce}
+.who{display:flex;flex-wrap:wrap;gap:12px}
+.who span{background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:40px;font-weight:500}
+.contact{text-align:center}
+.contact .sub{margin:0 auto 32px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.grid,.steps{grid-template-columns:1fr}.links{display:none}.step{padding-right:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="logo">OUVRA<span>.</span></div>
+<div class="links"><a href="#fonctions">Fonctions</a><a href="#comment">Comment ça marche</a><a href="#pour-qui">Pour qui</a></div>
+<a class="btn" href="#contact">Demander une démo</a>
+</nav></div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+<div class="tag">Assistant IA pour le BTP</div>
+<h1>Moins de paperasse. <em>Plus de chantier.</em></h1>
+<p class="lead">OUVRA gère vos plannings, vos rendez-vous et vos devis à votre place, pour que vous passiez votre temps là où ça compte : sur le terrain.</p>
+<div class="cta"><a class="btn" href="#contact">Demander une démo</a><a class="btn ghost" href="#fonctions">Découvrir OUVRA</a></div>
+</div></section>
+
+<section id="fonctions"><div class="wrap">
+<h2>Tout votre bureau, dans un seul assistant</h2>
+<p class="sub">Trois tâches qui vous prennent des heures chaque semaine. OUVRA s'en occupe.</p>
+<div class="grid">
+<div class="card"><div class="n">01</div><h3>Planning</h3><p>Organisez vos équipes et vos chantiers. OUVRA ajuste le planning quand un imprévu arrive.</p></div>
+<div class="card"><div class="n">02</div><h3>Rendez-vous</h3><p>Vos clients prennent rendez-vous sans vous appeler. Confirmations et rappels envoyés automatiquement.</p></div>
+<div class="card"><div class="n">03</div><h3>Devis</h3><p>Décrivez le chantier, OUVRA prépare un devis clair et professionnel en quelques minutes.</p></div>
+</div>
+</div></section>
+
+<section id="comment" class="dark"><div class="wrap">
+<h2>Comment ça marche</h2>
+<p class="sub">Pas besoin d'être à l'aise avec l'informatique.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>On fait connaissance</h3><p>On découvre votre activité, vos tarifs et votre façon de travailler.</p></div>
+<div class="step"><b>2</b><h3>OUVRA s'installe</h3><p>On configure l'assistant pour votre entreprise.</p></div>
+<div class="step"><b>3</b><h3>Vous gagnez du temps</h3><p>Vous lui parlez comme à un collègue, il s'occupe du reste.</p></div>
+</div>
+</div></section>
+
+<section id="pour-qui"><div class="wrap">
+<h2>Pensé pour les pros du bâtiment</h2>
+<p class="sub">Artisans indépendants comme PME du BTP.</p>
+<div class="who"><span>Maçons</span><span>Plombiers</span><span>Électriciens</span><span>Peintres</span><span>Menuisiers</span><span>Couvreurs</span><span>Plaquistes</span><span>Entreprises générales</span></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2>Prêt à gagner du temps ?</h2>
+<p class="sub">Contactez-nous pour une démonstration gratuite d'OUVRA.</p>
+<a class="btn" href="mailto:?subject=D%C3%A9mo%20OUVRA">Demander une démo</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span><b>OUVRA</b> – L'assistant IA des pros du BTP</span><span>© 2026 OUVRA</span></div></footer>
+</body>
+</html>
