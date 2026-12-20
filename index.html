@@ -5,105 +5,393 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OUVRA – L'assistant IA des pros du BTP</title>
 <meta name="claude:search" content="Site vitrine en français pour OUVRA, un assistant IA destiné aux artisans et entreprises du bâtiment. Présente trois fonctions (planning, rendez-vous, devis), les étapes de mise en place et un appel à demander une démo. Style chantier, fond clair et accents orange. Landing page, page d'accueil.">
-
 <meta name="description" content="OUVRA, l'assistant IA qui gère vos plannings, rendez-vous et devis. Pensé pour les artisans et entreprises du BTP.">
+<meta name="theme-color" content="#f4f1ea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14161a;--paper:#f6f3ee;--orange:#f26a1b;--steel:#2b3340;--muted:#6b6f76;--line:#e2ddd4}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+/* ---------- Tokens ---------- */
+:root{
+  --ink:#131417;
+  --ink-2:#2b3340;
+  --paper:#f4f1ea;
+  --paper-2:#ece7dc;
+  --white:#fbfaf7;
+  --orange:#f26a1b;
+  --orange-d:#d65810;
+  --muted:#6b6e74;
+  --line:#d9d3c7;
+  --line-dark:#2c2f35;
+  --display:"Archivo",system-ui,sans-serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --gutter:clamp(20px,4vw,56px);
+  --max:1280px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+
+/* ---------- Base ---------- */
+*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;background:rgba(246,243,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:Archivo,sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--orange);color:#fff}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1}
+h2{font-size:clamp(34px,4.6vw,60px);font-stretch:96%}
+h3{font-size:clamp(22px,2vw,26px);letter-spacing:-.01em;line-height:1.15}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 22px 0 24px;background:var(--orange);color:#fff;font-weight:600;font-size:15px;border-radius:2px;transition:background .2s var(--ease)}
+.btn:hover{background:var(--orange-d)}
+.btn .arr{display:inline-block;width:16px;height:1.5px;background:currentColor;position:relative;transition:transform .25s var(--ease)}
+.btn .arr:after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);transform-origin:center}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.sm{height:42px;padding:0 16px 0 18px;font-size:14px;gap:12px}
+.link{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;transition:background-size .3s var(--ease)}
+.link:hover{background-size:0 1.5px;background-position:100% 100%}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.86);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.site-header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;height:72px;gap:40px}
+.logo{font-family:var(--display);font-weight:900;font-stretch:115%;font-size:24px;letter-spacing:.02em;line-height:1}
 .logo span{color:var(--orange)}
-.links{display:flex;gap:28px;font-weight:500;font-size:15px}
-.links a:hover{color:var(--orange)}
-.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:600;padding:14px 26px;border-radius:6px;transition:transform .15s,background .15s}
-.btn:hover{background:#d95a10;transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:#fff}
-.hero{padding:96px 0 80px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;right:-120px;top:40px;width:520px;height:520px;background:repeating-linear-gradient(45deg,var(--orange) 0 18px,transparent 18px 36px);opacity:.09;border-radius:50%}
-.tag{display:inline-block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--orange);margin-bottom:18px}
-h1{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(40px,6vw,72px);line-height:1.02;max-width:820px;letter-spacing:-.01em}
-h1 em{font-style:normal;color:var(--orange)}
-.lead{font-size:20px;color:var(--steel);max-width:600px;margin:24px 0 36px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-section{padding:88px 0}
-h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1.1;margin-bottom:14px}
-.sub{color:var(--muted);font-size:18px;max-width:620px;margin-bottom:48px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:32px;position:relative}
-.card .n{font-family:Archivo,sans-serif;font-weight:900;font-size:15px;color:var(--orange);margin-bottom:18px}
-.card h3{font-family:Archivo,sans-serif;font-size:22px;margin-bottom:10px}
-.card p{color:var(--steel)}
-.dark{background:var(--ink);color:#fff}
-.dark .sub{color:#a8adb5}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--orange)}
-.step{padding:28px 28px 0 0}
-.step b{display:block;font-family:Archivo,sans-serif;font-size:48px;color:var(--orange);line-height:1}
-.step h3{font-family:Archivo,sans-serif;font-size:20px;margin:14px 0 8px}
-.step p{color:#c4c8ce}
-.who{display:flex;flex-wrap:wrap;gap:12px}
-.who span{background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:40px;font-weight:500}
-.contact{text-align:center}
-.contact .sub{margin:0 auto 32px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media(max-width:820px){.grid,.steps{grid-template-columns:1fr}.links{display:none}.step{padding-right:0}}
+.links{display:flex;gap:30px;font-size:14.5px;font-weight:500;margin-left:auto}
+.links a{position:relative;padding:4px 0;color:var(--ink-2);transition:color .2s}
+.links a:after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1.5px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.links a:hover,.links a.active{color:var(--ink)}
+.links a:hover:after,.links a.active:after{transform:scaleX(1)}
+.menu-btn{display:none;align-items:center;gap:10px;height:42px;font-size:14px;font-weight:600}
+.menu-btn i{display:block;width:18px;height:8px;position:relative}
+.menu-btn i:before,.menu-btn i:after{content:"";position:absolute;left:0;width:100%;height:1.5px;background:currentColor;transition:transform .25s var(--ease),top .25s var(--ease)}
+.menu-btn i:before{top:0}.menu-btn i:after{top:6.5px}
+.menu-open .menu-btn i:before{top:3.25px;transform:rotate(45deg)}
+.menu-open .menu-btn i:after{top:3.25px;transform:rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(56px,9vw,120px) 0 0}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--ink-2);margin-bottom:clamp(28px,4vw,44px)}
+.eyebrow:before{content:"";width:8px;height:8px;background:var(--orange)}
+.hero h1{font-size:clamp(52px,10.4vw,148px);font-stretch:92%;letter-spacing:-.035em;line-height:.92}
+.hero h1 em{font-style:normal;color:var(--orange);display:block}
+.hero-foot{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(40px,6vw,72px);align-items:end}
+.hero-foot>*{grid-row:1}
+.hero-foot .cta{grid-column:1/6;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.hero-foot .lead{grid-column:7/13;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--ink-2);max-width:520px}
+.hero-index{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(64px,8vw,104px);border-top:1px solid var(--ink)}
+.hero-index a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;color:var(--ink-2);transition:color .2s}
+.hero-index a+a{padding-left:20px;border-left:1px solid var(--line)}
+.hero-index a:hover{color:var(--orange)}
+.hero-index b{font-weight:500;color:var(--muted)}
+.tape{height:10px;background:repeating-linear-gradient(-45deg,var(--ink) 0 10px,var(--orange) 10px 20px)}
+
+/* ---------- Section heads ---------- */
+section{padding:clamp(80px,11vw,144px) 0}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--muted);margin-bottom:22px}
+.kicker b{color:var(--orange);font-weight:500}
+.sub{color:var(--muted);font-size:17px;line-height:1.6;max-width:440px}
+.split{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.split h2{grid-column:1/8}
+.split .sub{grid-column:9/13}
+
+/* ---------- Demo ---------- */
+#demo{padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(40px,6vw,72px)}
+.player{position:relative;cursor:pointer;background:var(--white);border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+.player canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.demo-play{position:absolute;left:clamp(12px,2.2vw,28px);bottom:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:14px;height:56px;padding:0 24px 0 18px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:2px;transition:opacity .3s var(--ease),background .2s}
+.demo-play:before{content:"";width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--orange)}
+.player:hover .demo-play{background:#000}
+.player.playing .demo-play{opacity:0;pointer-events:none}
+.demo-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(19,20,23,.08)}
+.demo-bar i{display:block;height:100%;width:0;background:var(--orange)}
+.chapters{display:grid;grid-template-columns:auto repeat(3,1fr) auto;border-bottom:1px solid var(--line)}
+.chapters button{display:flex;align-items:baseline;gap:12px;padding:18px 20px 18px 0;text-align:left;font-size:15px;font-weight:600;color:var(--muted);position:relative;transition:color .2s}
+.chapters button+button{padding-left:20px}
+.chapters button:before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--orange);transform:scaleX(var(--p,0));transform-origin:left}
+.chapters button .mono{color:inherit;font-size:11px}
+.chapters button:hover,.chapters button.on{color:var(--ink)}
+.chapters button.on .mono{color:var(--orange)}
+.chapters .time{padding:18px 0;color:var(--muted);text-align:right;white-space:nowrap}
+.chapters .lbl{padding:18px 20px 18px 0;color:var(--muted)}
+
+/* ---------- Fonctions ---------- */
+.features{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.features-head{grid-column:1/5;align-self:start;position:sticky;top:120px}
+.features-head .sub{margin-top:24px}
+.feature-list{grid-column:6/13;list-style:none;border-top:1px solid var(--ink)}
+.feature{display:grid;grid-template-columns:64px 1fr;gap:0 24px;padding:36px 0 40px;border-bottom:1px solid var(--line)}
+.feature .mono{color:var(--orange);padding-top:6px}
+.feature h3{margin-bottom:12px;font-size:clamp(26px,2.6vw,34px);font-stretch:96%}
+.feature p{color:var(--ink-2);max-width:460px;font-size:16.5px}
+
+/* ---------- Comment ça marche ---------- */
+.dark{background:var(--ink);color:#f1eee7}
+.dark .sub,.dark .kicker{color:#9a9ea6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;border-top:1px solid var(--line-dark);position:relative}
+.step{padding:40px 32px 8px 0;position:relative}
+.step+.step{padding-left:32px;border-left:1px solid var(--line-dark)}
+.step:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--orange)}
+.step+.step:before{left:-4px}
+.step b{display:block;font-family:var(--display);font-weight:800;font-stretch:80%;font-size:clamp(72px,8vw,112px);line-height:.85;color:transparent;-webkit-text-stroke:1.2px var(--orange);letter-spacing:-.02em;margin-bottom:36px}
+.step h3{color:#fff;margin-bottom:12px}
+.step p{color:#b4b8bf;max-width:300px}
+
+/* ---------- Pour qui ---------- */
+.who-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.who-grid .head{grid-column:1/5}
+.who-grid .head .sub{margin-top:24px}
+.trades{grid-column:6/13;list-style:none;font-family:var(--display);font-weight:800;font-stretch:90%;font-size:clamp(30px,3.9vw,52px);line-height:1.12;letter-spacing:-.02em}
+.trades li{display:inline}
+.trades li:not(:last-child):after{content:" / ";color:var(--orange);font-weight:500}
+.trades li span{white-space:nowrap;transition:color .2s}
+.trades li span:hover{color:var(--orange)}
+
+/* ---------- Contact ---------- */
+.contact{padding:0}
+.contact-inner{border-top:1px solid var(--ink);padding:clamp(72px,9vw,120px) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.contact h2{grid-column:1/8;font-size:clamp(44px,7vw,104px);font-stretch:92%;letter-spacing:-.035em;line-height:.95}
+.contact h2 em{font-style:normal;color:var(--orange);white-space:nowrap}
+.contact-side{grid-column:9/13}
+.contact-side .sub{margin-bottom:28px}
+
+/* ---------- Footer ---------- */
+footer{background:var(--ink);color:#9a9ea6;font-size:14px}
+.foot-top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:64px 0 48px}
+.foot-top .logo{grid-column:1/6;color:#fff;font-size:clamp(48px,7vw,96px)}
+.foot-top p{grid-column:1/6;margin-top:18px;color:#c9ccd1}
+.foot-nav{grid-column:8/13;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:12px 24px;align-content:start;padding-top:10px}
+.foot-nav a{color:#e6e3dc;transition:color .2s}
+.foot-nav a:hover{color:var(--orange)}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 28px;border-top:1px solid var(--line-dark)}
+
+/* ---------- Reveal ---------- */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .links{gap:22px}
+  .split h2{grid-column:1/13}.split .sub{grid-column:1/10}
+  .features-head{grid-column:1/13;position:static;margin-bottom:24px}
+  .feature-list{grid-column:1/13}
+  .who-grid .head,.trades{grid-column:1/13}
+  .trades{margin-top:24px}
+  .contact h2,.contact-side{grid-column:1/13}
+  .contact-side{max-width:480px;margin-top:16px}
+  .hero-foot>*{grid-row:auto}
+  .hero-foot .cta{grid-column:1/13;order:2}
+  .hero-foot .lead{grid-column:1/10;order:1}
+}
+@media (max-width:820px){
+  .nav{gap:16px}
+  .menu-btn{display:inline-flex;margin-left:auto}
+  .links{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;margin:0;padding:8px var(--gutter) 24px;background:var(--paper);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
+  .links a{padding:16px 0;border-bottom:1px solid var(--line);font-size:18px;font-family:var(--display);font-weight:700}
+  .links a:after{display:none}
+  .menu-open .links{opacity:1;transform:none;visibility:visible}
+  .nav .btn.sm{display:none}
+  .hero-foot .lead{grid-column:1/13}
+  .hero-index{grid-template-columns:1fr}
+  .hero-index a+a{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:32px 0 36px;border-left:0}
+  .step+.step{border-top:1px solid var(--line-dark)}
+  .step+.step:before{left:0}
+  .step b{margin-bottom:24px}
+  .feature{grid-template-columns:44px 1fr;gap:0 12px;padding:28px 0 32px}
+  .chapters{grid-template-columns:repeat(3,1fr)}
+  .chapters .lbl{display:none}
+  .chapters .time{grid-column:1/-1;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
+  .chapters button,.chapters button+button{padding:14px 10px 14px 0;flex-direction:column;gap:4px;font-size:14px}
+  .foot-top .logo,.foot-top p,.foot-nav{grid-column:1/13}
+  .foot-nav{margin-top:28px}
+}
+@media (max-width:480px){
+  .hero-foot .cta{gap:20px}
+  .demo-play{left:10px;bottom:12px}
+  .btn{height:50px}
+  .demo-play{height:38px;font-size:13px;padding:0 14px 0 12px;gap:10px}
+  .demo-play:before{border-width:6px 0 6px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header><div class="wrap"><nav>
-<div class="logo">OUVRA<span>.</span></div>
-<div class="links"><a href="#fonctions">Fonctions</a><a href="#comment">Comment ça marche</a><a href="#pour-qui">Pour qui</a></div>
-<a class="btn" href="#contact">Demander une démo</a>
-</nav></div></header>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="logo" href="#top" aria-label="OUVRA, accueil">OUVRA<span>.</span></a>
+      <div class="links" id="menu">
+        <a href="#demo">Démo</a>
+        <a href="#fonctions">Fonctions</a>
+        <a href="#comment">Comment ça marche</a>
+        <a href="#pour-qui">Pour qui</a>
+      </div>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span>Menu</span><i></i></button>
+      <a class="btn sm" href="#contact">Demander une démo<span class="arr"></span></a>
+    </nav>
+  </div>
+</header>
 
 <main>
-<section class="hero"><div class="wrap">
-<div class="tag">Assistant IA pour le BTP</div>
-<h1>Moins de paperasse. <em>Plus de chantier.</em></h1>
-<p class="lead">OUVRA gère vos plannings, vos rendez-vous et vos devis à votre place, pour que vous passiez votre temps là où ça compte : sur le terrain.</p>
-<div class="cta"><a class="btn" href="#contact">Demander une démo</a><a class="btn ghost" href="#fonctions">Découvrir OUVRA</a></div>
-</div></section>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow mono rv">Assistant IA pour le BTP</p>
+      <h1 class="rv d1">Moins de paperasse. <em>Plus de chantier.</em></h1>
+      <div class="hero-foot">
+        <p class="lead rv d2">OUVRA gère vos plannings, vos rendez-vous et vos devis à votre place, pour que vous passiez votre temps là où ça compte&nbsp;: sur le terrain.</p>
+        <div class="cta rv d3">
+          <a class="btn" href="#contact">Demander une démo<span class="arr"></span></a>
+          <a class="link" href="#demo">Voir la démo</a>
+        </div>
+      </div>
+      <nav class="hero-index mono" aria-label="Fonctions">
+        <a href="#fonctions"><span>Planning</span><b>01</b></a>
+        <a href="#fonctions"><span>Rendez-vous</span><b>02</b></a>
+        <a href="#fonctions"><span>Devis</span><b>03</b></a>
+      </nav>
+    </div>
+    <div class="tape" aria-hidden="true"></div>
+  </section>
 
-<section id="fonctions"><div class="wrap">
-<h2>Tout votre bureau, dans un seul assistant</h2>
-<p class="sub">Trois tâches qui vous prennent des heures chaque semaine. OUVRA s'en occupe.</p>
-<div class="grid">
-<div class="card"><div class="n">01</div><h3>Planning</h3><p>Organisez vos équipes et vos chantiers. OUVRA ajuste le planning quand un imprévu arrive.</p></div>
-<div class="card"><div class="n">02</div><h3>Rendez-vous</h3><p>Vos clients prennent rendez-vous sans vous appeler. Confirmations et rappels envoyés automatiquement.</p></div>
-<div class="card"><div class="n">03</div><h3>Devis</h3><p>Décrivez le chantier, OUVRA prépare un devis clair et professionnel en quelques minutes.</p></div>
-</div>
-</div></section>
+  <section id="demo">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="rv">OUVRA en action</h2>
+        <p class="sub rv d1">30 secondes pour voir l'assistant gérer un planning, un rendez-vous et un devis.</p>
+      </div>
+      <div class="player rv" id="demo-player" role="button" tabindex="0" aria-label="Lire ou mettre en pause la démo">
+        <canvas width="1280" height="720"></canvas>
+        <div class="demo-play">Lire la démo</div>
+        <div class="demo-bar"><i></i></div>
+      </div>
+      <div class="chapters" aria-label="Chapitres de la démo">
+        <span class="lbl mono">Chapitres</span>
+        <button data-from="3.5" data-to="11.5"><span class="mono">01</span>Planning</button>
+        <button data-from="11.5" data-to="19.5"><span class="mono">02</span>Rendez-vous</button>
+        <button data-from="19.5" data-to="28.5"><span class="mono">03</span>Devis</button>
+        <span class="time mono" aria-live="off">0:00 / 0:33</span>
+      </div>
+    </div>
+  </section>
 
-<section id="comment" class="dark"><div class="wrap">
-<h2>Comment ça marche</h2>
-<p class="sub">Pas besoin d'être à l'aise avec l'informatique.</p>
-<div class="steps">
-<div class="step"><b>1</b><h3>On fait connaissance</h3><p>On découvre votre activité, vos tarifs et votre façon de travailler.</p></div>
-<div class="step"><b>2</b><h3>OUVRA s'installe</h3><p>On configure l'assistant pour votre entreprise.</p></div>
-<div class="step"><b>3</b><h3>Vous gagnez du temps</h3><p>Vous lui parlez comme à un collègue, il s'occupe du reste.</p></div>
-</div>
-</div></section>
+  <section id="fonctions">
+    <div class="wrap features">
+      <div class="features-head">
+        <h2 class="rv">Tout votre bureau, dans un seul assistant</h2>
+        <p class="sub rv d1">Trois tâches qui vous prennent des heures chaque semaine. OUVRA s'en occupe.</p>
+      </div>
+      <ol class="feature-list">
+        <li class="feature rv"><span class="mono">01</span><div><h3>Planning</h3><p>Organisez vos équipes et vos chantiers. OUVRA ajuste le planning quand un imprévu arrive.</p></div></li>
+        <li class="feature rv"><span class="mono">02</span><div><h3>Rendez-vous</h3><p>Vos clients prennent rendez-vous sans vous appeler. Confirmations et rappels envoyés automatiquement.</p></div></li>
+        <li class="feature rv"><span class="mono">03</span><div><h3>Devis</h3><p>Décrivez le chantier, OUVRA prépare un devis clair et professionnel en quelques minutes.</p></div></li>
+      </ol>
+    </div>
+  </section>
 
-<section id="pour-qui"><div class="wrap">
-<h2>Pensé pour les pros du bâtiment</h2>
-<p class="sub">Artisans indépendants comme PME du BTP.</p>
-<div class="who"><span>Maçons</span><span>Plombiers</span><span>Électriciens</span><span>Peintres</span><span>Menuisiers</span><span>Couvreurs</span><span>Plaquistes</span><span>Entreprises générales</span></div>
-</div></section>
+  <section id="comment" class="dark">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="rv">Comment ça marche</h2>
+        <p class="sub rv d1">Pas besoin d'être à l'aise avec l'informatique.</p>
+      </div>
+      <ol class="steps">
+        <li class="step rv"><b>01</b><h3>On fait connaissance</h3><p>On découvre votre activité, vos tarifs et votre façon de travailler.</p></li>
+        <li class="step rv d1"><b>02</b><h3>OUVRA s'installe</h3><p>On configure l'assistant pour votre entreprise.</p></li>
+        <li class="step rv d2"><b>03</b><h3>Vous gagnez du temps</h3><p>Vous lui parlez comme à un collègue, il s'occupe du reste.</p></li>
+      </ol>
+    </div>
+  </section>
 
-<section id="contact" class="contact"><div class="wrap">
-<h2>Prêt à gagner du temps ?</h2>
-<p class="sub">Contactez-nous pour une démonstration gratuite d'OUVRA.</p>
-<a class="btn" href="mailto:?subject=D%C3%A9mo%20OUVRA">Demander une démo</a>
-</div></section>
+  <section id="pour-qui">
+    <div class="wrap who-grid">
+      <div class="head">
+        <h2 class="rv">Pensé pour les pros du bâtiment</h2>
+        <p class="sub rv d1">Artisans indépendants comme PME du BTP.</p>
+      </div>
+      <ul class="trades rv d1">
+        <li><span>Maçons</span></li><li><span>Plombiers</span></li><li><span>Électriciens</span></li><li><span>Peintres</span></li><li><span>Menuisiers</span></li><li><span>Couvreurs</span></li><li><span>Plaquistes</span></li><li><span>Entreprises générales</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <h2 class="rv">Prêt à gagner <em>du temps&nbsp;?</em></h2>
+        <div class="contact-side rv d1">
+          <p class="sub">Contactez-nous pour une démonstration gratuite d'OUVRA.</p>
+          <a class="btn" href="mailto:?subject=D%C3%A9mo%20OUVRA">Demander une démo<span class="arr"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap"><span><b>OUVRA</b> – L'assistant IA des pros du BTP</span><span>© 2026 OUVRA</span></div></footer>
+<footer>
+  <div class="tape" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="logo" href="#top">OUVRA<span>.</span></a>
+      <nav class="foot-nav" aria-label="Pied de page">
+        <a href="#demo">Démo</a>
+        <a href="#fonctions">Fonctions</a>
+        <a href="#comment">Comment ça marche</a>
+        <a href="#pour-qui">Pour qui</a>
+        <a href="#contact">Demander une démo</a>
+      </nav>
+      <p>L'assistant IA des pros du BTP</p>
+    </div>
+    <div class="foot-bottom mono"><span>Planning · Rendez-vous · Devis</span><span>© 2026 OUVRA</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement,header=document.querySelector(".site-header"),btn=document.querySelector(".menu-btn");
+  // Header border on scroll
+  var onScroll=function(){header.classList.toggle("scrolled",window.scrollY>8)};
+  onScroll();window.addEventListener("scroll",onScroll,{passive:true});
+  // Mobile menu
+  function setMenu(open){html.classList.toggle("menu-open",open);btn.setAttribute("aria-expanded",open)}
+  btn.addEventListener("click",function(){setMenu(!html.classList.contains("menu-open"))});
+  document.querySelectorAll("#menu a").forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")setMenu(false)});
+  if(!("IntersectionObserver" in window)){document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});return}
+  // Reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+  // Active nav link
+  var links={};document.querySelectorAll("#menu a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){var l=links[e.target.id];if(l)l.classList.toggle("active",e.isIntersecting)})},{rootMargin:"-45% 0px -50% 0px"});
+  Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)});
+})();
+// Demo chapters (connected to demo.js)
+(function(){
+  var box=document.getElementById("demo-player"),chs=[].slice.call(document.querySelectorAll(".chapters button")),time=document.querySelector(".chapters .time");
+  var fmt=function(s){s=Math.floor(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)};
+  box.addEventListener("demotime",function(e){var t=e.detail.t,T=e.detail.total;
+    time.textContent=fmt(t)+" / "+fmt(T);
+    chs.forEach(function(b){var a=+b.dataset.from,z=+b.dataset.to,p=Math.max(0,Math.min(1,(t-a)/(z-a)));b.style.setProperty("--p",p);b.classList.toggle("on",t>=a&&t<z)});
+  });
+  chs.forEach(function(b){b.addEventListener("click",function(){if(box.ouvraSeek)box.ouvraSeek(+b.dataset.from+.05)})});
+  box.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();box.click()}});
+})();
+</script>
+<script src="demo.js"></script>
 </body>
 </html>
